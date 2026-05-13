@@ -1,0 +1,20 @@
+@use '../../../../styles/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px $space-2;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  &--default { background: $color-gray-100; color: $color-gray-600; }
+  &--primary  { background: $color-primary-bg; color: $color-primary-dark; }
+  &--success  { background: $color-success-bg; color: darken($color-success, 15%); }
+  &--warning  { background: $color-warning-bg; color: darken($color-warning, 20%); }
+  &--danger   { background: $color-danger-bg;  color: darken($color-danger, 10%); }
+  &--info     { background: $color-info-bg;    color: darken($color-info, 15%); }
+}

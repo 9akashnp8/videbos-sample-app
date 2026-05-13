@@ -1,0 +1,28 @@
+<div class="board-wrap">
+  @if (loading) {
+    <div class="board-loading">
+      <app-spinner size="lg" />
+    </div>
+  } @else {
+    <div class="board">
+      @for (col of columns; track trackByCol($index, col)) {
+        <div class="column">
+          <div class="column__header">
+            <span class="column__label">{{ col.label }}</span>
+            <span class="column__count">{{ col.tasks.length }}</span>
+          </div>
+
+          <div class="column__body">
+            @if (col.tasks.length === 0) {
+              <div class="column__empty">No tasks</div>
+            } @else {
+              @for (task of col.tasks; track trackByTask($index, task)) {
+                <app-task-card [task]="task" />
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,74 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as mix;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-md;
+  transition: $transition-fast;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+
+  &:focus-visible { @include mix.focus-ring; }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--full { width: 100%; }
+
+  // Sizes
+  &--sm {
+    padding: $space-1 $space-3;
+    font-size: $font-size-xs;
+    height: 28px;
+  }
+  &--md {
+    padding: $space-2 $space-4;
+    font-size: $font-size-sm;
+    height: 36px;
+  }
+  &--lg {
+    padding: $space-3 $space-6;
+    font-size: $font-size-base;
+    height: 44px;
+  }
+
+  // Variants
+  &--primary {
+    background: $color-primary;
+    color: white;
+    &:hover:not(:disabled) { background: $color-primary-dark; }
+    &:active:not(:disabled) { background: darken($color-primary-dark, 5%); }
+  }
+
+  &--secondary {
+    background: white;
+    color: $color-gray-700;
+    border-color: $border-color;
+    &:hover:not(:disabled) {
+      background: $color-gray-50;
+      border-color: $color-gray-300;
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-gray-600;
+    &:hover:not(:disabled) {
+      background: $color-gray-100;
+      color: $color-gray-900;
+    }
+  }
+
+  &--danger {
+    background: $color-danger;
+    color: white;
+    &:hover:not(:disabled) { background: darken($color-danger, 8%); }
+  }
+}

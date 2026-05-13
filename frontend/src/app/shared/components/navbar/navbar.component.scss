@@ -1,0 +1,127 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as mix;
+
+.sidebar {
+  width: $sidebar-width;
+  height: 100vh;
+  background: white;
+  border-right: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+
+  &__brand {
+    @include mix.flex-center;
+    justify-content: flex-start;
+    gap: $space-2;
+    padding: $space-4 $space-5;
+    border-bottom: 1px solid $border-color;
+    height: $topbar-height;
+  }
+
+  &__logo { font-size: 1.25rem; }
+
+  &__name {
+    font-weight: $font-weight-bold;
+    font-size: $font-size-lg;
+    color: $color-gray-900;
+    letter-spacing: -0.02em;
+  }
+
+  &__nav {
+    flex: 1;
+    padding: $space-3 $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-gray-600;
+    transition: $transition-fast;
+
+    &:hover {
+      background: $color-gray-100;
+      color: $color-gray-900;
+    }
+
+    &--active {
+      background: $color-primary-bg;
+      color: $color-primary-dark;
+    }
+  }
+
+  &__footer {
+    padding: $space-3 $space-4;
+    border-top: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__user {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    min-width: 0;
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-full;
+    background: $color-primary;
+    color: white;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__user-name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-gray-800;
+    @include mix.truncate;
+  }
+
+  &__user-email {
+    font-size: $font-size-xs;
+    color: $color-gray-500;
+    @include mix.truncate;
+  }
+
+  &__logout {
+    color: $color-gray-400;
+    padding: $space-1;
+    border-radius: $radius-sm;
+    transition: $transition-fast;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    &:hover {
+      color: $color-danger;
+      background: $color-danger-bg;
+    }
+  }
+}

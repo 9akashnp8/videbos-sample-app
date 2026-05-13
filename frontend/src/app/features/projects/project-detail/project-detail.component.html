@@ -1,0 +1,58 @@
+<div class="layout">
+  <app-navbar />
+
+  <main class="main">
+    @if (loading) {
+      <div class="loading-center">
+        <app-spinner size="lg" />
+      </div>
+    } @else if (error) {
+      <div class="error-state">
+        <p>{{ error }}</p>
+        <app-button variant="secondary" routerLink="/projects">Back to projects</app-button>
+      </div>
+    } @else if (project) {
+      <header class="project-header">
+        <div class="project-header__breadcrumb">
+          <a routerLink="/projects" class="project-header__back">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Projects
+          </a>
+          <span class="project-header__sep">/</span>
+          <span class="project-header__current">{{ project.name }}</span>
+        </div>
+
+        <div class="project-header__main">
+          <div class="project-header__dot" [style.background]="project.color"></div>
+          <div>
+            <div class="project-header__identifier" [style.color]="project.color">
+              {{ project.identifier }}
+            </div>
+            <h1 class="project-header__title">{{ project.name }}</h1>
+            @if (project.description) {
+              <p class="project-header__description">{{ project.description }}</p>
+            }
+          </div>
+        </div>
+
+        <div class="project-header__meta">
+          <div class="project-header__members">
+            @for (member of project.members.slice(0, 6); track member.id) {
+              <span class="member-avatar" [title]="member.full_name">
+                {{ (member.first_name[0] || member.email[0]).toUpperCase() }}
+              </span>
+            }
+            @if (project.members.length > 6) {
+              <span class="member-avatar member-avatar--more">+{{ project.members.length - 6 }}</span>
+            }
+          </div>
+          <span class="project-header__stat">{{ project.task_count }} tasks</span>
+        </div>
+      </header>
+
+      <app-task-board [projectId]="project.id" />
+    }
+  </main>
+</div>

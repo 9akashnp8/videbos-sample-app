@@ -1,0 +1,74 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as mix;
+
+.task-card {
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: $space-3;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &:hover {
+    border-color: $color-gray-300;
+    box-shadow: $shadow-sm;
+  }
+
+  &__header {
+    @include mix.flex-between;
+    margin-bottom: $space-2;
+    min-height: 22px;
+  }
+
+  &__due {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $font-size-xs;
+    color: $color-gray-400;
+
+    &--overdue {
+      color: $color-danger;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-gray-800;
+    line-height: $line-height-tight;
+    margin-bottom: $space-2;
+    @include mix.line-clamp(3);
+  }
+
+  &__description {
+    font-size: $font-size-xs;
+    color: $color-gray-400;
+    @include mix.line-clamp(2);
+    margin-bottom: $space-3;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &__assignee {
+    width: 22px;
+    height: 22px;
+    border-radius: $radius-full;
+    background: $color-primary;
+    color: white;
+    font-size: 10px;
+    font-weight: $font-weight-bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__unassigned {
+    font-size: $font-size-xs;
+    color: $color-gray-300;
+  }
+}

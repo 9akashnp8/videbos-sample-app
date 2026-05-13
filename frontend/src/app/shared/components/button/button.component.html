@@ -1,0 +1,12 @@
+<button
+  [type]="type"
+  [disabled]="disabled || loading"
+  [class]="'btn btn--' + variant + ' btn--' + size"
+  [class.btn--full]="fullWidth"
+  [class.btn--loading]="loading"
+>
+  @if (loading) {
+    <app-spinner size="sm" />
+  }
+  <ng-content />
+</button>

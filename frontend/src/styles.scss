@@ -1,0 +1,33 @@
+@use 'styles/variables' as *;
+@use 'styles/reset';
+@use 'styles/typography';
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $color-gray-900;
+  background: $color-gray-50;
+}
+
+// ─── Global form elements ─────────────────────────────────────────────────────
+// Individual component stylesheets import mixins directly via @use.
+
+// ─── Utility classes ──────────────────────────────────────────────────────────
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: 0 $space-6;
+}

@@ -1,0 +1,93 @@
+@use 'variables' as *;
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@mixin sm { @media (min-width: #{$breakpoint-sm}) { @content; } }
+@mixin md { @media (min-width: #{$breakpoint-md}) { @content; } }
+@mixin lg { @media (min-width: #{$breakpoint-lg}) { @content; } }
+@mixin xl { @media (min-width: #{$breakpoint-xl}) { @content; } }
+
+// ─── Layout helpers ───────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Typography helpers ───────────────────────────────────────────────────────
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ─── Focus ring ───────────────────────────────────────────────────────────────
+@mixin focus-ring {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// ─── Card surface ─────────────────────────────────────────────────────────────
+@mixin card {
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+}
+
+// ─── Form input base ──────────────────────────────────────────────────────────
+@mixin input-base {
+  width: 100%;
+  padding: $space-2 $space-3;
+  font-family: $font-family-base;
+  font-size: $font-size-sm;
+  color: $color-gray-900;
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  transition: $transition-fast;
+
+  &::placeholder { color: $color-gray-400; }
+
+  &:focus {
+    outline: none;
+    border-color: $border-color-focus;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+  }
+
+  &:disabled {
+    background: $color-gray-50;
+    color: $color-gray-400;
+    cursor: not-allowed;
+  }
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────────────────────
+@mixin scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: $color-gray-300 transparent;
+
+  &::-webkit-scrollbar { width: 6px; height: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: $color-gray-300;
+    border-radius: $radius-full;
+  }
+}

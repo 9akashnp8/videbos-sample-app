@@ -1,0 +1,21 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as mix;
+
+.card {
+  @include mix.card;
+
+  &--pad-none { padding: 0; }
+  &--pad-sm   { padding: $space-3; }
+  &--pad-md   { padding: $space-5; }
+  &--pad-lg   { padding: $space-8; }
+
+  &--hoverable {
+    transition: $transition-base;
+    cursor: pointer;
+    &:hover {
+      border-color: $color-gray-300;
+      box-shadow: $shadow-md;
+      transform: translateY(-1px);
+    }
+  }
+}

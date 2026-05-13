@@ -1,0 +1,64 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-card__header">
+      <span class="auth-card__logo">⚡</span>
+      <h1 class="auth-card__title">Create an account</h1>
+      <p class="auth-card__subtitle">Start managing your projects with Pulse</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      @if (error) {
+        <div class="auth-form__error">{{ error }}</div>
+      }
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label" for="first_name">First name</label>
+          <input id="first_name" type="text" class="field__input" formControlName="first_name" placeholder="Jane" />
+        </div>
+        <div class="field">
+          <label class="field__label" for="last_name">Last name</label>
+          <input id="last_name" type="text" class="field__input" formControlName="last_name" placeholder="Smith" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="email">Email</label>
+        <input id="email" type="email" class="field__input" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <span class="field__error">Enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="username">Username</label>
+        <input id="username" type="text" class="field__input" formControlName="username" placeholder="janesmith" autocomplete="username" />
+        @if (form.get('username')?.errors?.['minlength'] && form.get('username')?.touched) {
+          <span class="field__error">Username must be at least 3 characters.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password">Password</label>
+        <input id="password" type="password" class="field__input" formControlName="password" placeholder="Min. 8 characters" autocomplete="new-password" />
+        @if (form.get('password')?.errors?.['minlength'] && form.get('password')?.touched) {
+          <span class="field__error">Password must be at least 8 characters.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password_confirm">Confirm password</label>
+        <input id="password_confirm" type="password" class="field__input" formControlName="password_confirm" placeholder="••••••••" autocomplete="new-password" />
+      </div>
+
+      <app-button type="submit" [loading]="loading" [fullWidth]="true">
+        Create account
+      </app-button>
+    </form>
+
+    <p class="auth-card__footer">
+      Already have an account?
+      <a routerLink="/auth/login" class="auth-card__link">Sign in</a>
+    </p>
+  </div>
+</div>

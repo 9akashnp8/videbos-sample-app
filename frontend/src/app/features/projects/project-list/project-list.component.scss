@@ -1,0 +1,230 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as mix;
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  margin-left: $sidebar-width;
+  padding: $space-8;
+  max-width: calc(#{$content-max-width} + #{$sidebar-width});
+}
+
+.page-header {
+  @include mix.flex-between;
+  margin-bottom: $space-8;
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-gray-900;
+  }
+
+  &__subtitle {
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+    margin-top: $space-1;
+  }
+}
+
+.loading-center {
+  @include mix.flex-center;
+  padding: $space-16;
+  color: $color-primary;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-5;
+}
+
+.project-card {
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: $transition-base;
+  display: block;
+
+  &:hover {
+    border-color: $color-gray-300;
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+
+  &__color-bar {
+    height: 4px;
+  }
+
+  &__body {
+    padding: $space-5;
+  }
+
+  &__header {
+    @include mix.flex-between;
+    margin-bottom: $space-3;
+  }
+
+  &__identifier {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.05em;
+  }
+
+  &__tasks {
+    font-size: $font-size-xs;
+    color: $color-gray-400;
+  }
+
+  &__name {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-900;
+    margin-bottom: $space-2;
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+    @include mix.line-clamp(2);
+    margin-bottom: $space-4;
+  }
+
+  &__members {
+    display: flex;
+    gap: -4px;
+  }
+
+  &__avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: $radius-full;
+    background: $color-primary;
+    color: white;
+    font-size: 10px;
+    font-weight: $font-weight-bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    margin-right: -6px;
+    text-transform: uppercase;
+
+    &--more {
+      background: $color-gray-200;
+      color: $color-gray-600;
+      font-size: 9px;
+    }
+  }
+}
+
+// ─── Modal ────────────────────────────────────────────────────────────────────
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  @include mix.flex-center;
+  z-index: 200;
+  padding: $space-6;
+}
+
+.modal {
+  background: white;
+  border-radius: $radius-xl;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: $shadow-lg;
+
+  &__header {
+    @include mix.flex-between;
+    padding: $space-5 $space-6;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__close {
+    color: $color-gray-400;
+    font-size: $font-size-sm;
+    padding: $space-1;
+    border-radius: $radius-sm;
+    &:hover { color: $color-gray-700; background: $color-gray-100; }
+  }
+
+  &__body {
+    padding: $space-6;
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-3;
+    padding-top: $space-2;
+  }
+}
+
+.form-error {
+  padding: $space-3 $space-4;
+  background: $color-danger-bg;
+  color: darken($color-danger, 10%);
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-gray-700;
+  }
+
+  &__optional { font-weight: $font-weight-regular; color: $color-gray-400; }
+
+  &__input {
+    @include mix.input-base;
+    &--upper { text-transform: uppercase; }
+  }
+
+  &__textarea { resize: vertical; }
+
+  &__hint {
+    font-size: $font-size-xs;
+    color: $color-gray-400;
+  }
+}
+
+.color-picker {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-full;
+  border: 2px solid transparent;
+  transition: $transition-fast;
+  cursor: pointer;
+
+  &--selected {
+    border-color: $color-gray-900;
+    transform: scale(1.15);
+  }
+
+  &:hover:not(.color-swatch--selected) { transform: scale(1.1); }
+}

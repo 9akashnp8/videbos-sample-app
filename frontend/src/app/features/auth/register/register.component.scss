@@ -1,0 +1,72 @@
+// Reuses the same layout as login — auth pages share identical shell styling.
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as mix;
+
+.auth-page {
+  min-height: 100vh;
+  @include mix.flex-center;
+  background: $color-gray-50;
+  padding: $space-6;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: $radius-xl;
+  padding: $space-8;
+  box-shadow: $shadow-lg;
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-8;
+  }
+
+  &__logo { font-size: 2rem; display: block; margin-bottom: $space-4; }
+  &__title { font-size: $font-size-2xl; font-weight: $font-weight-bold; color: $color-gray-900; margin-bottom: $space-1; }
+  &__subtitle { font-size: $font-size-sm; color: $color-gray-500; }
+
+  &__footer {
+    text-align: center;
+    margin-top: $space-6;
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+  }
+
+  &__link {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__error {
+    padding: $space-3 $space-4;
+    background: $color-danger-bg;
+    color: darken($color-danger, 10%);
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+  }
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  &__label { font-size: $font-size-sm; font-weight: $font-weight-medium; color: $color-gray-700; }
+  &__input { @include mix.input-base; }
+  &__error { font-size: $font-size-xs; color: $color-danger; }
+}
